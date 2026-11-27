@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Самопомощь</string>
+    <string name="app_subtitle">Первичная психологическая поддержка</string>
+
+    <!-- Авторизация -->
+    <string name="login">Вход</string>
+    <string name="register">Регистрация</string>
+    <string name="email">Email</string>
+    <string name="password">Пароль</string>
+    <string name="password_hint">Минимум 6 символов</string>
+    <string name="consent_text">Я даю согласие на обработку персональных данных в соответствии с ФЗ-152 «О персональных данных»</string>
+    <string name="create_account">Создать аккаунт</string>
+    <string name="logout">Выйти</string>
+
+    <!-- Навигация -->
+    <string name="home">Главная</string>
+    <string name="diary">Дневник</string>
+    <string name="tests">Тесты</string>
+    <string name="techniques">Техники КПТ</string>
+    <string name="progress">Динамика</string>
+    <string name="psychologists">Психологи</string>
+    <string name="crisis">Нужна помощь</string>
+
+    <!-- Экраны -->
+    <string name="dashboard_title">Главная</string>
+    <string name="diary_title">Дневник</string>
+    <string name="new_entry">Новая запись</string>
+    <string name="diary_hint">Опишите, что происходит, что вы чувствуете…</string>
+    <string name="mood">Настроение</string>
+    <string name="save_analyze">Сохранить и проанализировать</string>
+    <string name="history">История записей</string>
+    <string name="empty_diary">Записей пока нет — начните с дневника.</string>
+    <string name="choose_scale">Выберите шкалу</string>
+    <string name="calculate">Рассчитать результат</string>
+    <string name="mood_chart">Настроение по дневнику</string>
+    <string name="tests_chart">Баллы по шкалам</string>
+    <string name="no_data">Данных пока нет.</string>
+    <string name="catalog">Каталог специалистов</string>
+    <string name="leave_request">Оставить заявку</string>
+    <string name="emergency">Экстренная помощь</string>
+
+    <!-- Общие -->
+    <string name="analyze_on_device">Анализ на устройстве</string>
+    <string name="analyze_server">Анализ на сервере</string>
+    <string name="source_title">Источник анализа</string>
+    <string name="source_local_desc">Работает без интернета, данные не покидают телефон</string>
+    <string name="source_server_desc">Отправка записи на сервер (требуется интернет)</string>
+</resources>

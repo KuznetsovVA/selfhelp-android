@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Спокойная тёплая палитра: без резкого белого и холодного синего -->
+    <color name="bg">#F5EFE3</color>
+    <color name="surface">#FDF8EF</color>
+    <color name="surface_alt">#EEE4D1</color>
+    <color name="ink">#3B332A</color>
+    <color name="muted">#8A7B68</color>
+    <color name="border">#E3D6BF</color>
+    <color name="primary">#5F7A58</color>
+    <color name="primary_dark">#4F684A</color>
+    <color name="primary_soft">#E6ECDA</color>
+    <color name="danger">#B2543E</color>
+    <color name="danger_soft">#F6E7DD</color>
+    <color name="ok_soft">#E7EDDA</color>
+    <color name="ok_ink">#4D6B3D</color>
+    <color name="warn_soft">#F3E8CF</color>
+    <color name="warn_ink">#86671F</color>
+    <color name="white">#FDF8EF</color>
+</resources>

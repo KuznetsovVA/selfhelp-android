@@ -1,0 +1,36 @@
+// Корневая сборка Android-приложения «Самопомощь».
+// Все зависимости берутся из локального Maven-репозитория (сборка без интернета).
+
+buildscript {
+    repositories {
+        maven { url = uri("$rootDir/local-repo"); allowInsecureProtocol = true }
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.2.2'
+    }
+}
+
+allprojects {
+    repositories {
+        maven { url = uri("$rootDir/local-repo"); allowInsecureProtocol = true }
+        google()
+        mavenCentral()
+    }
+
+    // Фиксируем версию Kotlin: в офлайн-кэше полный JAR есть только у 1.9.0
+    configurations.all {
+        resolutionStrategy.eachDependency { details ->
+            if (details.requested.group == 'org.jetbrains.kotlin'
+                    && (details.requested.name.startsWith('kotlin-stdlib')
+                        || details.requested.name == 'kotlin-reflect')) {
+                details.useVersion '1.9.0'
+            }
+        }
+    }
+}
+
+tasks.register('clean', Delete) {
+    delete rootProject.layout.buildDirectory
+}

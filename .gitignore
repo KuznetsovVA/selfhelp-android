@@ -1,0 +1,20 @@
+# Gradle
+.gradle/
+.gradle-home/
+build/
+app/build/
+
+# Локальный репозиторий (тяжёлый, восстанавливается из кэша)
+local-repo/
+
+# Служебное
+local.properties
+*.iml
+.idea/
+.DS_Store
+
+# Ключи подписи — не публикуются
+keystore/
+
+# Готовые сборки
+dist/
