@@ -46,4 +46,110 @@
     <string name="source_title">Источник анализа</string>
     <string name="source_local_desc">Работает без интернета, данные не покидают телефон</string>
     <string name="source_server_desc">Отправка записи на сервер (требуется интернет)</string>
+
+    <!-- Ошибки авторизации -->
+    <string name="error_empty_credentials">Введите email и пароль</string>
+    <string name="error_user_not_found">Пользователь не найден</string>
+    <string name="error_wrong_password">Неверный пароль</string>
+    <string name="error_invalid_email">Укажите корректный email</string>
+    <string name="error_short_password">Пароль должен быть не короче 6 символов</string>
+    <string name="error_no_consent">Необходимо согласие на обработку персональных данных</string>
+    <string name="error_user_exists">Пользователь с таким email уже существует</string>
+    <string name="success_account_created">Аккаунт создан. Согласие зафиксировано.</string>
+    <string name="error_startup">Ошибка запуска:\n\n%1$s</string>
+
+    <!-- Дневник -->
+    <string name="mood_value">Настроение: %1$d / 10</string>
+    <string name="error_empty_entry">Запись не может быть пустой</string>
+    <string name="entry_saved">Запись сохранена и проанализирована</string>
+    <string name="entry_saved_fallback">Сервер недоступен — проанализировано на устройстве</string>
+    <string name="analysis_tonality">Тональность: %1$s</string>
+    <string name="analysis_distortions"> · Искажения: %1$s</string>
+    <string name="analysis_triggers"> · Триггеры: %1$s</string>
+    <string name="analysis_title">Результат анализа</string>
+    <string name="tone_positive">позитивная</string>
+    <string name="tone_negative">негативная</string>
+    <string name="tone_neutral">нейтральная</string>
+    <string name="entry_meta">%1$s · настроение %2$d/10</string>
+    <string name="technique_time">\nВремя: ~%1$d мин</string>
+    <string name="dialog_ok">Понятно</string>
+    <string name="danger_title">Нужна поддержка</string>
+    <string name="danger_message">В записи есть признаки, которые требуют внимания специалиста.\n\nПожалуйста, обратитесь за помощью. Экстренные контакты — в разделе «Нужна помощь».</string>
+    <string name="dialog_show_contacts">Показать контакты</string>
+    <string name="dialog_close">Закрыть</string>
+    <string name="show_technique">Показать рекомендованную технику</string>
+
+    <!-- Первичный опрос -->
+    <string name="intake_title">Несколько вопросов о вас</string>
+    <string name="intake_subtitle">Ответы помогают системе правильно оценивать ваше состояние и не предлагать упражнения, которые могут быть неуместны. Всё остаётся на этом устройстве.</string>
+    <string name="intake_medication_question">Принимаете ли вы сейчас лекарственные препараты?</string>
+    <string name="intake_medication_note">Какие препараты (необязательно)</string>
+    <string name="intake_treatment_question">Наблюдаетесь ли вы у специалиста или состоите на учёте?</string>
+    <string name="intake_treatment_note">Уточните, если хотите (необязательно)</string>
+    <string name="intake_yes">Да</string>
+    <string name="intake_no">Нет</string>
+    <string name="intake_continue">Продолжить</string>
+    <string name="intake_disclaimer">Ответы не являются медицинской рекомендацией. Если вы наблюдаетесь у специалиста, согласуйте с ним использование приложения.</string>
+    <string name="error_medication_unanswered">Ответьте на вопрос о препаратах</string>
+    <string name="error_treatment_unanswered">Ответьте на вопрос о наблюдении у специалиста</string>
+
+    <!-- Опросники -->
+    <string name="test_title">Самооценка состояния</string>
+    <string name="test_gad7_heading">GAD-7 · тревога</string>
+    <string name="test_phq9_heading">PHQ-9 · депрессия</string>
+    <string name="test_intro_first_run">Заполните оба опросника подряд. Это помогает точнее оценить состояние.</string>
+    <string name="test_intro_optional">Прохождение по желанию: можно пропустить и пройти позже в разделе «Динамика».</string>
+    <string name="error_gad7_unanswered">GAD-7: ответьте на вопрос %1$d</string>
+    <string name="error_phq9_unanswered">PHQ-9: ответьте на вопрос %1$d</string>
+    <string name="test_result_title">Результат</string>
+    <string name="test_result_gad7">GAD-7: %1$d — %2$s</string>
+    <string name="test_result_phq9">PHQ-9: %1$d — %2$s</string>
+    <string name="test_crisis_warning">\n\nОбнаружены признаки, требующие внимания специалиста. Самопомощь приостановлена.</string>
+    <string name="test_saved_title">Результат сохранён</string>
+    <string name="test_saved_message">Дальше можно вести дневник: система будет подбирать техники и отслеживать динамику состояния.</string>
+    <string name="test_start_work">Начать работу</string>
+    <string name="test_skip_title">Пропустить опросники?</string>
+    <string name="test_skip_message">Их можно пройти позже в разделе «Динамика».\n\nОпросники помогают точнее оценивать ваше состояние и подбирать подходящие техники.</string>
+    <string name="test_skip_confirm">Пропустить</string>
+    <string name="test_skip_toast">Можно пройти позже в разделе «Динамика»</string>
+    <string name="test_skip_cancel">Пройти сейчас</string>
+
+    <!-- Динамика -->
+    <string name="progress_assessment_hint_new">GAD-7 и PHQ-9 проходятся вместе, за один раз. Можно проходить повторно в любой момент.</string>
+    <string name="progress_assessment_hint_last">Последнее прохождение: %1$s. Можно пройти повторно, чтобы отследить изменения.</string>
+    <string name="progress_take_test">Пройти опросники</string>
+    <string name="chart_legend_mood">Настроение</string>
+    <string name="chart_legend_gad7">GAD-7</string>
+    <string name="chart_legend_phq9">PHQ-9</string>
+    <string name="chart_no_data">Нет данных для графика</string>
+    <string name="progress_summary_title">Сводка</string>
+    <string name="progress_empty">Записей пока нет. Заполните дневник, чтобы увидеть сводку.</string>
+    <string name="progress_entries">Записей: %1$d</string>
+    <string name="progress_tonality">Тональность — позитивных: %1$d, негативных: %2$d, нейтральных: %3$d</string>
+    <string name="progress_distortions">\nЧастые искажения:\n</string>
+    <string name="progress_triggers">\nЧастые триггеры:\n</string>
+    <string name="progress_last_results">\nПоследние результаты:\n</string>
+    <string name="progress_counter_item">· %1$s — %2$d\n</string>
+
+    <!-- Техники -->
+    <string name="technique_meta">%1$s · около %2$d минут</string>
+    <string name="technique_targets">Подходит для: %1$s</string>
+    <string name="technique_source">Источник: %1$s</string>
+
+    <!-- Психологи -->
+    <string name="psychologist_meta">%1$s · стаж %2$d лет · %3$d ₽ · %4$s</string>
+    <string name="request_created">Заявка оформлена</string>
+
+    <!-- Главный экран -->
+    <string name="dashboard_stats">Записей: %1$d · Заявок специалисту: %2$d</string>
+    <string name="dashboard_tests_deferred">Опросники отложены. Пройдите их, когда будет удобно. Раздел «Динамика».</string>
+    <string name="dashboard_gad7">GAD-7: %1$s</string>
+    <string name="dashboard_phq9">PHQ-9: %1$s</string>
+    <string name="dashboard_privacy">Все записи хранятся только на этом устройстве и не передаются в сеть.</string>
+    <string name="server_mode_enabled">Серверный анализ включён. При недоступности сервера используется локальный.</string>
+
+    <!-- Диагностика -->
+    <string name="crash_date">Дата: %1$s</string>
+    <string name="crash_device">Устройство: %1$s</string>
+    <string name="crash_android">Android: %1$s (API %2$d)</string>
 </resources>

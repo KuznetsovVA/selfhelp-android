@@ -43,11 +43,11 @@ public class IntakeActivity extends AppCompatActivity {
 
         findViewById(R.id.btn_intake_next).setOnClickListener(v -> {
             if (medicationGroup.getCheckedRadioButtonId() == -1) {
-                Ui.toast(this, "Ответьте на вопрос о препаратах");
+                Ui.toast(this, getString(R.string.error_medication_unanswered));
                 return;
             }
             if (treatmentGroup.getCheckedRadioButtonId() == -1) {
-                Ui.toast(this, "Ответьте на вопрос о наблюдении у специалиста");
+                Ui.toast(this, getString(R.string.error_treatment_unanswered));
                 return;
             }
 

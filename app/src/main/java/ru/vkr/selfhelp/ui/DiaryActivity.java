@@ -64,7 +64,7 @@ public class DiaryActivity extends AppCompatActivity {
         moodSeek.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
-                moodLabel.setText("Настроение: " + (progress + 1) + " / 10");
+                moodLabel.setText(getString(R.string.mood_value, progress + 1));
             }
 
             @Override
@@ -85,7 +85,7 @@ public class DiaryActivity extends AppCompatActivity {
     private void saveEntry() {
         String text = entryText.getText().toString().trim();
         if (text.isEmpty()) {
-            Ui.toast(this, "Запись не может быть пустой");
+            Ui.toast(this, getString(R.string.error_empty_entry));
             return;
         }
 
@@ -122,8 +122,8 @@ public class DiaryActivity extends AppCompatActivity {
         loadEntries();
 
         String msg = fallback[0]
-                ? "Сервер недоступен — проанализировано на устройстве"
-                : "Запись сохранена и проанализирована";
+                ? getString(R.string.entry_saved_fallback)
+                : getString(R.string.entry_saved);
         Ui.toast(this, msg);
     }
 
@@ -131,15 +131,7 @@ public class DiaryActivity extends AppCompatActivity {
         cardResult.setVisibility(View.VISIBLE);
         resultSummary.setText(r.summary);
 
-        StringBuilder chips = new StringBuilder();
-        chips.append("Тональность: ").append(toneLabel(r.sentiment));
-        if (!r.distortions.isEmpty()) {
-            chips.append(" · Искажения: ").append(Text.join(r.distortions));
-        }
-        if (!r.triggers.isEmpty()) {
-            chips.append(" · Триггеры: ").append(Text.join(r.triggers));
-        }
-        resultChips.setText(chips.toString());
+        resultChips.setText(buildChips(r.sentiment, r.distortions, r.triggers));
 
         lastTechniqueId = r.techniqueId;
         btnShowTechnique.setVisibility(r.techniqueId > 0 ? View.VISIBLE : View.GONE);
@@ -148,11 +140,11 @@ public class DiaryActivity extends AppCompatActivity {
     private String toneLabel(String sentiment) {
         switch (sentiment) {
             case "positive":
-                return "позитивная";
+                return getString(R.string.tone_positive);
             case "negative":
-                return "негативная";
+                return getString(R.string.tone_negative);
             default:
-                return "нейтральная";
+                return getString(R.string.tone_neutral);
         }
     }
 
@@ -166,19 +158,12 @@ public class DiaryActivity extends AppCompatActivity {
             View item = inflater.inflate(R.layout.item_entry, entriesContainer, false);
 
             ((TextView) item.findViewById(R.id.item_meta))
-                    .setText(e.createdAt + " · настроение " + e.mood + "/10");
+                    .setText(getString(R.string.entry_meta, e.createdAt, e.mood));
 
             ((TextView) item.findViewById(R.id.item_text)).setText(e.text);
 
-            StringBuilder chips = new StringBuilder("Тональность: ");
-            chips.append(toneLabel(e.sentiment));
-            if (!e.distortions.isEmpty()) {
-                chips.append(" · ").append(Text.join(e.distortions));
-            }
-            if (!e.triggers.isEmpty()) {
-                chips.append(" · Триггеры: ").append(Text.join(e.triggers));
-            }
-            ((TextView) item.findViewById(R.id.item_chips)).setText(chips.toString());
+            ((TextView) item.findViewById(R.id.item_chips))
+                    .setText(buildChips(e.sentiment, e.distortions, e.triggers));
             ((TextView) item.findViewById(R.id.item_summary)).setText(e.summary);
 
             final int techId = e.techniqueId;
@@ -191,6 +176,19 @@ public class DiaryActivity extends AppCompatActivity {
         }
     }
 
+    /** Собирает строку с тональностью, искажениями и триггерами. */
+    private String buildChips(String sentiment, java.util.List<String> distortions,
+                              java.util.List<String> triggers) {
+        StringBuilder sb = new StringBuilder(getString(R.string.analysis_tonality, toneLabel(sentiment)));
+        if (!distortions.isEmpty()) {
+            sb.append(getString(R.string.analysis_distortions, Text.join(distortions)));
+        }
+        if (!triggers.isEmpty()) {
+            sb.append(getString(R.string.analysis_triggers, Text.join(triggers)));
+        }
+        return sb.toString();
+    }
+
     private void showTechnique(int id) {
         Technique t = Seeds.byId(id);
         if (t == null) return;
@@ -200,23 +198,22 @@ public class DiaryActivity extends AppCompatActivity {
         for (int i = 0; i < t.steps.length; i++) {
             sb.append(i + 1).append(". ").append(t.steps[i]).append('\n');
         }
-        sb.append("\nВремя: ~").append(t.durationMin).append(" мин");
+        sb.append(getString(R.string.technique_time, t.durationMin));
 
         new AlertDialog.Builder(this)
                 .setTitle(t.title)
                 .setMessage(sb.toString())
-                .setPositiveButton("Понятно", null)
+                .setPositiveButton(R.string.dialog_ok, null)
                 .show();
     }
 
     private void showCrisisDialog() {
         new AlertDialog.Builder(this)
-                .setTitle("Нужна поддержка")
-                .setMessage("В записи есть признаки, которые требуют внимания специалиста.\n\n"
-                        + "Пожалуйста, обратитесь за помощью. Экстренные контакты — в разделе «Нужна помощь».")
-                .setPositiveButton("Показать контакты", (d, w) ->
+                .setTitle(R.string.danger_title)
+                .setMessage(R.string.danger_message)
+                .setPositiveButton(R.string.dialog_show_contacts, (d, w) ->
                         startActivity(new Intent(this, CrisisActivity.class)))
-                .setNegativeButton("Закрыть", null)
+                .setNegativeButton(R.string.dialog_close, null)
                 .show();
     }
 }

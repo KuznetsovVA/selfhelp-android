@@ -30,12 +30,13 @@ public class TechniquesActivity extends AppCompatActivity {
             View card = inflater.inflate(R.layout.item_technique, container, false);
 
             ((TextView) card.findViewById(R.id.tech_meta))
-                    .setText(t.category + " · около " + t.durationMin + " минут");
+                    .setText(getString(R.string.technique_meta, t.category, t.durationMin));
             ((TextView) card.findViewById(R.id.tech_title)).setText(t.title);
             ((TextView) card.findViewById(R.id.tech_desc)).setText(t.description);
 
             ((TextView) card.findViewById(R.id.tech_targets))
-                    .setText("Подходит для: " + Text.join(t.targets).toLowerCase());
+                    .setText(getString(R.string.technique_targets,
+                            Text.join(t.targets).toLowerCase()));
 
             StringBuilder steps = new StringBuilder();
             for (int i = 0; i < t.steps.length; i++) {
@@ -45,7 +46,7 @@ public class TechniquesActivity extends AppCompatActivity {
 
             // Источник методики: важно показать, что техники не выдуманы
             ((TextView) card.findViewById(R.id.tech_source))
-                    .setText("Источник: " + t.source);
+                    .setText(getString(R.string.technique_source, t.source));
 
             container.addView(card);
         }

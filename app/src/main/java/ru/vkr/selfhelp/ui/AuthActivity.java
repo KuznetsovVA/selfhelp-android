@@ -89,7 +89,7 @@ public class AuthActivity extends AppCompatActivity {
 
         android.widget.ScrollView scroll = new android.widget.ScrollView(this);
         android.widget.TextView tv = new android.widget.TextView(this);
-        tv.setText("Ошибка запуска:\n\n" + sw.toString());
+        tv.setText(getString(R.string.error_startup, sw.toString()));
         tv.setTextSize(11f);
         tv.setPadding(32, 64, 32, 32);
         tv.setTextColor(0xFFB2543E);
@@ -122,16 +122,16 @@ public class AuthActivity extends AppCompatActivity {
         String pass = loginPassword.getText().toString();
 
         if (email.isEmpty() || pass.isEmpty()) {
-            showError("Введите email и пароль");
+            showError(getString(R.string.error_empty_credentials));
             return;
         }
         String stored = db.getPasswordHash(email);
         if (stored == null) {
-            showError("Пользователь не найден");
+            showError(getString(R.string.error_user_not_found));
             return;
         }
         if (!stored.equals(Ui.hashPassword(pass))) {
-            showError("Неверный пароль");
+            showError(getString(R.string.error_wrong_password));
             return;
         }
         Ui.setLoggedIn(this, email);
@@ -143,25 +143,25 @@ public class AuthActivity extends AppCompatActivity {
         String pass = regPassword.getText().toString();
 
         if (email.isEmpty() || !email.contains("@")) {
-            showError("Укажите корректный email");
+            showError(getString(R.string.error_invalid_email));
             return;
         }
         if (pass.length() < 6) {
-            showError("Пароль должен быть не короче 6 символов");
+            showError(getString(R.string.error_short_password));
             return;
         }
         if (!regConsent.isChecked()) {
-            showError("Необходимо согласие на обработку персональных данных");
+            showError(getString(R.string.error_no_consent));
             return;
         }
         if (db.userExists(email)) {
-            showError("Пользователь с таким email уже существует");
+            showError(getString(R.string.error_user_exists));
             return;
         }
 
         db.createUser(email, Ui.hashPassword(pass), Database.now());
         Ui.setLoggedIn(this, email);
-        Ui.toast(this, "Аккаунт создан. Согласие зафиксировано.");
+        Ui.toast(this, getString(R.string.success_account_created));
 
         // После согласия — краткий опрос, затем первичные шкалы
         startActivity(new Intent(this, IntakeActivity.class));

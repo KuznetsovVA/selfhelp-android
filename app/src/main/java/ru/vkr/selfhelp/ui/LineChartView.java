@@ -14,6 +14,8 @@ import androidx.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
+import ru.vkr.selfhelp.R;
+
 /**
  * Простой линейный график без сторонних библиотек.
  * Рисует одну или две серии точек.
@@ -126,7 +128,7 @@ public class LineChartView extends View {
             maxLen = Math.max(maxLen, s.values.size());
         }
         if (maxLen == 0) {
-            canvas.drawText("Нет данных для графика",
+            canvas.drawText(getContext().getString(R.string.chart_no_data),
                     padLeft + 10f, padTop + innerH / 2f, textPaint);
             return;
         }

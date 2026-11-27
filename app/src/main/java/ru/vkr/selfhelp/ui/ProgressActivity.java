@@ -57,12 +57,10 @@ public class ProgressActivity extends AppCompatActivity {
         TestResult phq = db.getLastTest("phq9");
 
         if (gad == null && phq == null) {
-            hint.setText("GAD-7 и PHQ-9 проходятся вместе, за один раз. "
-                    + "Можно проходить повторно в любой момент.");
+            hint.setText(R.string.progress_assessment_hint_new);
         } else {
             String when = gad != null ? gad.createdAt : phq.createdAt;
-            hint.setText("Последнее прохождение: " + when
-                    + ". Можно пройти повторно, чтобы отследить изменения.");
+            hint.setText(getString(R.string.progress_assessment_hint_last, when));
         }
     }
 
@@ -73,7 +71,7 @@ public class ProgressActivity extends AppCompatActivity {
         List<DiaryEntry> entries = db.getEntriesAsc();
 
         LineChartView.Series s = new LineChartView.Series(
-                Color.parseColor("#5F7A58"), "Настроение");
+                Color.parseColor("#5F7A58"), getString(R.string.chart_legend_mood));
         for (DiaryEntry e : entries) {
             if (e.mood > 0) s.values.add((float) e.mood);
         }
@@ -97,9 +95,9 @@ public class ProgressActivity extends AppCompatActivity {
         List<TestResult> tests = db.getTests();
 
         LineChartView.Series gad = new LineChartView.Series(
-                Color.parseColor("#5F7A58"), "GAD-7");
+                Color.parseColor("#5F7A58"), getString(R.string.chart_legend_gad7));
         LineChartView.Series phq = new LineChartView.Series(
-                Color.parseColor("#B2543E"), "PHQ-9");
+                Color.parseColor("#B2543E"), getString(R.string.chart_legend_phq9));
 
         for (TestResult t : tests) {
             if ("gad7".equals(t.scale)) {
@@ -127,7 +125,7 @@ public class ProgressActivity extends AppCompatActivity {
 
         List<DiaryEntry> entries = db.getEntriesAsc();
         if (entries.isEmpty()) {
-            summary.setText("Записей пока нет. Заполните дневник, чтобы увидеть сводку.");
+            summary.setText(R.string.progress_empty);
             return;
         }
 
@@ -155,33 +153,33 @@ public class ProgressActivity extends AppCompatActivity {
         }
 
         StringBuilder sb = new StringBuilder();
-        sb.append("Записей: ").append(entries.size()).append('\n');
-        sb.append("Тональность — позитивных: ").append(positive)
-                .append(", негативных: ").append(negative)
-                .append(", нейтральных: ").append(neutral).append('\n');
+        sb.append(getString(R.string.progress_entries, entries.size())).append('\n');
+        sb.append(getString(R.string.progress_tonality, positive, negative, neutral)).append('\n');
 
         if (!distortions.isEmpty()) {
-            sb.append("\nЧастые искажения:\n");
+            sb.append(getString(R.string.progress_distortions));
             for (Map.Entry<String, Integer> en : topEntries(distortions)) {
-                sb.append("· ").append(en.getKey()).append(" — ").append(en.getValue()).append('\n');
+                sb.append(getString(R.string.progress_counter_item, en.getKey(), en.getValue()));
             }
         }
         if (!triggers.isEmpty()) {
-            sb.append("\nЧастые триггеры:\n");
+            sb.append(getString(R.string.progress_triggers));
             for (Map.Entry<String, Integer> en : topEntries(triggers)) {
-                sb.append("· ").append(en.getKey()).append(" — ").append(en.getValue()).append('\n');
+                sb.append(getString(R.string.progress_counter_item, en.getKey(), en.getValue()));
             }
         }
 
         TestResult gad = db.getLastTest("gad7");
         TestResult phq = db.getLastTest("phq9");
         if (gad != null || phq != null) {
-            sb.append("\nПоследние результаты:\n");
+            sb.append(getString(R.string.progress_last_results));
             if (gad != null) {
-                sb.append("GAD-7: ").append(Scales.format("gad7", gad.score)).append('\n');
+                sb.append(getString(R.string.dashboard_gad7,
+                        Scales.format("gad7", gad.score))).append('\n');
             }
             if (phq != null) {
-                sb.append("PHQ-9: ").append(Scales.format("phq9", phq.score)).append('\n');
+                sb.append(getString(R.string.dashboard_phq9,
+                        Scales.format("phq9", phq.score))).append('\n');
             }
         }
 

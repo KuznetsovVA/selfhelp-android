@@ -37,13 +37,13 @@ public class PsychologistsActivity extends AppCompatActivity {
             ((TextView) card.findViewById(R.id.psy_name)).setText(p.name);
             ((TextView) card.findViewById(R.id.psy_spec)).setText(p.specialization);
             ((TextView) card.findViewById(R.id.psy_meta)).setText(
-                    p.format + " · стаж " + p.experienceYears + " лет · "
-                            + p.priceRub + " ₽ · " + p.rating);
+                    getString(R.string.psychologist_meta, p.format,
+                            p.experienceYears, p.priceRub, String.valueOf(p.rating)));
 
             Button btn = card.findViewById(R.id.psy_request);
             btn.setOnClickListener(v -> {
                 db.insertRequest(p.id);
-                Ui.toast(this, "Заявка оформлена (демо)");
+                Ui.toast(this, getString(R.string.request_created));
             });
 
             container.addView(card);

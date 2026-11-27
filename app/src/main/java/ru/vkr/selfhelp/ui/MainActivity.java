@@ -68,7 +68,7 @@ public class MainActivity extends AppCompatActivity {
                 updateSourceHint();
                 if (isChecked) {
                     ru.vkr.selfhelp.util.Ui.toast(this,
-                            "Серверный анализ включён. При недоступности сервера используется локальный.");
+                            getString(R.string.server_mode_enabled));
                 }
             });
         }
@@ -85,7 +85,7 @@ public class MainActivity extends AppCompatActivity {
 
         int entries = db.countEntries();
         int requests = db.countRequests();
-        stats.setText("Записей: " + entries + " · Заявок специалисту: " + requests);
+        stats.setText(getString(R.string.dashboard_stats, entries, requests));
 
         TestResult gad = db.getLastTest("gad7");
         TestResult phq = db.getLastTest("phq9");
@@ -97,17 +97,18 @@ public class MainActivity extends AppCompatActivity {
             // Если опросники отложены — напоминаем, но не навязываем
             String skippedAt = db.getSetting("tests_skipped", "");
             if (skippedAt != null && !skippedAt.isEmpty()) {
-                sb.append("Опросники отложены. Пройдите их, когда будет удобно.")
-                        .append(" Раздел «Динамика».");
+                sb.append(getString(R.string.dashboard_tests_deferred));
                 showReminder = true;
             }
         } else {
             if (gad != null) {
-                sb.append("GAD-7: ").append(Scales.format("gad7", gad.score));
+                sb.append(getString(R.string.dashboard_gad7,
+                        Scales.format("gad7", gad.score)));
             }
             if (phq != null) {
                 if (sb.length() > 0) sb.append("\n");
-                sb.append("PHQ-9: ").append(Scales.format("phq9", phq.score));
+                sb.append(getString(R.string.dashboard_phq9,
+                        Scales.format("phq9", phq.score)));
             }
             // После прохождения опросников напоминание снимается
             String skippedAt = db.getSetting("tests_skipped", "");

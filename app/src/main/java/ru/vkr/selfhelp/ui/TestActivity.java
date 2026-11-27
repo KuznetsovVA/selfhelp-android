@@ -97,8 +97,8 @@ public class TestActivity extends AppCompatActivity {
         // человек проходит связку целиком.
         if (firstRun) {
             phqIncluded = true;
-            testInstruction.setText("Заполните оба опросника подряд. Это помогает точнее "
-                    + "оценить состояние. " + Scales.INSTRUCTION);
+            testInstruction.setText(getString(R.string.test_intro_first_run) + " "
+                    + Scales.INSTRUCTION);
         }
 
         buildForm();
@@ -118,10 +118,10 @@ public class TestActivity extends AppCompatActivity {
         questionsContainer.removeAllViews();
         LayoutInflater inflater = LayoutInflater.from(this);
 
-        addScaleBlock(inflater, "gad7", "GAD-7 · тревога", Scales.GAD7_QUESTIONS, gadAnswers);
+        addScaleBlock(inflater, "gad7", getString(R.string.test_gad7_heading), Scales.GAD7_QUESTIONS, gadAnswers);
 
         if (phqIncluded) {
-            addScaleBlock(inflater, "phq9", "PHQ-9 · депрессия", Scales.PHQ9_QUESTIONS, phqAnswers);
+            addScaleBlock(inflater, "phq9", getString(R.string.test_phq9_heading), Scales.PHQ9_QUESTIONS, phqAnswers);
         }
 
         cardResult.setVisibility(View.GONE);
@@ -186,7 +186,7 @@ public class TestActivity extends AppCompatActivity {
         // Проверяем GAD-7
         for (int i = 0; i < gadAnswers.length; i++) {
             if (gadAnswers[i] < 0) {
-                Ui.toast(this, "GAD-7: ответьте на вопрос " + (i + 1));
+                Ui.toast(this, getString(R.string.error_gad7_unanswered, i + 1));
                 return;
             }
         }
@@ -195,7 +195,7 @@ public class TestActivity extends AppCompatActivity {
         if (phqIncluded) {
             for (int i = 0; i < phqAnswers.length; i++) {
                 if (phqAnswers[i] < 0) {
-                    Ui.toast(this, "PHQ-9: ответьте на вопрос " + (i + 1));
+                    Ui.toast(this, getString(R.string.error_phq9_unanswered, i + 1));
                     return;
                 }
             }
@@ -209,7 +209,7 @@ public class TestActivity extends AppCompatActivity {
         String gadLevel = Scales.interpret("gad7", gadScore);
         boolean gadCrisis = Scales.isCrisis("gad7", gadAnswers, gadScore);
         db.insertTest(new TestResult("gad7", gadAnswers.clone(), gadScore, gadLevel, gadCrisis, Database.now()));
-        summary.add("GAD-7: " + gadScore + " — " + gadLevel);
+        summary.add(getString(R.string.test_result_gad7, gadScore, gadLevel));
         anyCrisis |= gadCrisis;
 
         // PHQ-9
@@ -218,7 +218,7 @@ public class TestActivity extends AppCompatActivity {
             String phqLevel = Scales.interpret("phq9", phqScore);
             boolean phqCrisis = Scales.isCrisis("phq9", phqAnswers, phqScore);
             db.insertTest(new TestResult("phq9", phqAnswers.clone(), phqScore, phqLevel, phqCrisis, Database.now()));
-            summary.add("PHQ-9: " + phqScore + " — " + phqLevel);
+            summary.add(getString(R.string.test_result_phq9, phqScore, phqLevel));
             anyCrisis |= phqCrisis;
         }
 
@@ -231,15 +231,14 @@ public class TestActivity extends AppCompatActivity {
     private void showResult(List<String> lines, boolean crisis) {
         cardResult.setVisibility(View.VISIBLE);
 
-        resultScore.setText("Результат");
+        resultScore.setText(R.string.test_result_title);
         StringBuilder sb = new StringBuilder();
         for (String line : lines) {
             sb.append(line).append('\n');
         }
 
         if (crisis) {
-            sb.append("\nОбнаружены признаки, требующие внимания специалиста. ")
-                    .append("Самопомощь приостановлена.");
+            sb.append(getString(R.string.test_crisis_warning));
             btnToCrisis.setVisibility(View.VISIBLE);
         } else {
             btnToCrisis.setVisibility(View.GONE);
@@ -257,10 +256,9 @@ public class TestActivity extends AppCompatActivity {
 
         if (firstRun) {
             new AlertDialog.Builder(this)
-                    .setTitle("Результат сохранён")
-                    .setMessage("Дальше можно вести дневник: система будет подбирать "
-                            + "техники и отслеживать динамику состояния.")
-                    .setPositiveButton("Начать работу", (d, w) -> goToMain())
+                    .setTitle(R.string.test_saved_title)
+                    .setMessage(R.string.test_saved_message)
+                    .setPositiveButton(R.string.test_start_work, (d, w) -> goToMain())
                     .setCancelable(false)
                     .show();
         }
@@ -268,16 +266,14 @@ public class TestActivity extends AppCompatActivity {
 
     private void confirmSkip() {
         new AlertDialog.Builder(this)
-                .setTitle("Пропустить опросники?")
-                .setMessage("Их можно пройти позже в разделе «Динамика».\n\n"
-                        + "Опросники помогают точнее оценивать ваше состояние "
-                        + "и подбирать подходящие техники.")
-                .setPositiveButton("Пропустить", (d, w) -> {
+                .setTitle(R.string.test_skip_title)
+                .setMessage(R.string.test_skip_message)
+                .setPositiveButton(R.string.test_skip_confirm, (d, w) -> {
                     db.setSetting("tests_skipped", Database.now());
-                    Ui.toast(this, "Можно пройти позже в разделе «Динамика»");
+                    Ui.toast(this, getString(R.string.test_skip_toast));
                     goToMain();
                 })
-                .setNegativeButton("Пройти сейчас", null)
+                .setNegativeButton(R.string.test_skip_cancel, null)
                 .show();
     }
 

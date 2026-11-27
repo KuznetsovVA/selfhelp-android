@@ -1,0 +1,399 @@
+{
+  "version": "1.0",
+  "description": "Датасет для оценки качества анализатора. Эталонная разметка заполнена вручную.",
+  "total": 50,
+  "records": [
+    {
+      "text": "Меня сегодня похвалили на работе, приятно",
+      "tonality": "positive",
+      "distortions": [],
+      "triggers": [
+        "Работа / учёба"
+      ]
+    },
+    {
+      "text": "Наконец-то выспался, чувствую себя бодро",
+      "tonality": "positive",
+      "distortions": [],
+      "triggers": []
+    },
+    {
+      "text": "Позвонила мама, поговорили тепло и по-доброму",
+      "tonality": "positive",
+      "distortions": [],
+      "triggers": [
+        "Отношения / семья"
+      ]
+    },
+    {
+      "text": "Сдал экзамен на отлично, очень рад",
+      "tonality": "positive",
+      "distortions": [],
+      "triggers": [
+        "Работа / учёба"
+      ]
+    },
+    {
+      "text": "Погулял в парке, на душе спокойно",
+      "tonality": "positive",
+      "distortions": [],
+      "triggers": []
+    },
+    {
+      "text": "Договорился о повышении зарплаты, доволен собой",
+      "tonality": "positive",
+      "distortions": [],
+      "triggers": [
+        "Финансы",
+        "Работа / учёба"
+      ]
+    },
+    {
+      "text": "Встретился с друзьями, было весело и легко",
+      "tonality": "positive",
+      "distortions": [],
+      "triggers": [
+        "Отношения / семья"
+      ]
+    },
+    {
+      "text": "Получилось закончить проект, чувствую облегчение",
+      "tonality": "positive",
+      "distortions": [],
+      "triggers": [
+        "Работа / учёба"
+      ]
+    },
+    {
+      "text": "Тренировка прошла отлично, появились силы",
+      "tonality": "positive",
+      "distortions": [],
+      "triggers": [
+        "Здоровье"
+      ]
+    },
+    {
+      "text": "Сегодня спокойный день, всё успел, доволен",
+      "tonality": "positive",
+      "distortions": [],
+      "triggers": []
+    },
+    {
+      "text": "Выгораю на работе, никаких сил",
+      "tonality": "negative",
+      "distortions": [],
+      "triggers": [
+        "Работа / учёба"
+      ]
+    },
+    {
+      "text": "Опять не спал ночью, разбитый весь день",
+      "tonality": "negative",
+      "distortions": [],
+      "triggers": [
+        "Сон"
+      ]
+    },
+    {
+      "text": "Поругался с мамой, тяжело на душе",
+      "tonality": "negative",
+      "distortions": [],
+      "triggers": [
+        "Отношения / семья"
+      ]
+    },
+    {
+      "text": "Тревожно перед собеседованием, трясёт",
+      "tonality": "negative",
+      "distortions": [],
+      "triggers": [
+        "Работа / учёба"
+      ]
+    },
+    {
+      "text": "Расстались с девушкой, чувствую пустоту",
+      "tonality": "negative",
+      "distortions": [],
+      "triggers": [
+        "Отношения / семья"
+      ]
+    },
+    {
+      "text": "Долги давят, не хватает денег до зарплаты",
+      "tonality": "negative",
+      "distortions": [],
+      "triggers": [
+        "Финансы"
+      ]
+    },
+    {
+      "text": "Ужасно устал, ничего не хочу делать",
+      "tonality": "negative",
+      "distortions": [],
+      "triggers": []
+    },
+    {
+      "text": "Заболел, болит голова, температура",
+      "tonality": "negative",
+      "distortions": [],
+      "triggers": [
+        "Здоровье"
+      ]
+    },
+    {
+      "text": "Одиноко, некому даже позвонить",
+      "tonality": "negative",
+      "distortions": [],
+      "triggers": [
+        "Одиночество / изоляция"
+      ]
+    },
+    {
+      "text": "Провалил презентацию, стыдно и обидно",
+      "tonality": "negative",
+      "distortions": [],
+      "triggers": [
+        "Работа / учёба"
+      ]
+    },
+    {
+      "text": "Сегодня обычный день, ничего особенного",
+      "tonality": "neutral",
+      "distortions": [],
+      "triggers": []
+    },
+    {
+      "text": "Ходил в магазин, купил продукты",
+      "tonality": "neutral",
+      "distortions": [],
+      "triggers": [
+        "Финансы"
+      ]
+    },
+    {
+      "text": "Погода облачная, но без дождя",
+      "tonality": "neutral",
+      "distortions": [],
+      "triggers": []
+    },
+    {
+      "text": "Работал над отчётом несколько часов",
+      "tonality": "neutral",
+      "distortions": [],
+      "triggers": [
+        "Работа / учёба"
+      ]
+    },
+    {
+      "text": "Смотрел сериал вечером",
+      "tonality": "neutral",
+      "distortions": [],
+      "triggers": []
+    },
+    {
+      "text": "Созвонились с коллегой, обсудили задачу",
+      "tonality": "neutral",
+      "distortions": [],
+      "triggers": [
+        "Работа / учёба"
+      ]
+    },
+    {
+      "text": "Был у врача на плановом осмотре",
+      "tonality": "neutral",
+      "distortions": [],
+      "triggers": [
+        "Здоровье"
+      ]
+    },
+    {
+      "text": "Читал книгу перед сном",
+      "tonality": "neutral",
+      "distortions": [],
+      "triggers": [
+        "Сон"
+      ]
+    },
+    {
+      "text": "Всё пропало, это катастрофа",
+      "tonality": "negative",
+      "distortions": [
+        "Катастрофизация"
+      ],
+      "triggers": []
+    },
+    {
+      "text": "Никогда ничего не получается, всегда так",
+      "tonality": "negative",
+      "distortions": [
+        "Сверхобобщение"
+      ],
+      "triggers": []
+    },
+    {
+      "text": "Либо идеально, либо вообще не стоит начинать",
+      "tonality": "neutral",
+      "distortions": [
+        "Чёрно-белое мышление"
+      ],
+      "triggers": []
+    },
+    {
+      "text": "Они думают, что я некомпетентный",
+      "tonality": "negative",
+      "distortions": [
+        "Чтение мыслей"
+      ],
+      "triggers": [
+        "Работа / учёба"
+      ]
+    },
+    {
+      "text": "Я должен всё контролировать, иначе провал",
+      "tonality": "neutral",
+      "distortions": [
+        "Долженствование"
+      ],
+      "triggers": []
+    },
+    {
+      "text": "Это я виноват во всём, из-за меня всё сломалось",
+      "tonality": "negative",
+      "distortions": [
+        "Персонализация"
+      ],
+      "triggers": []
+    },
+    {
+      "text": "Я неудачник и слабак, ничего не добьюсь",
+      "tonality": "negative",
+      "distortions": [
+        "Навешивание ярлыков"
+      ],
+      "triggers": []
+    },
+    {
+      "text": "Так и будет всегда, ничего не изменится",
+      "tonality": "negative",
+      "distortions": [
+        "Предсказание будущего"
+      ],
+      "triggers": []
+    },
+    {
+      "text": "Это полный провал, всё из-за меня, я виноват",
+      "tonality": "negative",
+      "distortions": [
+        "Чёрно-белое мышление",
+        "Персонализация"
+      ],
+      "triggers": []
+    },
+    {
+      "text": "Я должен быть идеальным, иначе я неудачник",
+      "tonality": "neutral",
+      "distortions": [
+        "Долженствование",
+        "Навешивание ярлыков"
+      ],
+      "triggers": []
+    },
+    {
+      "text": "Все считают меня глупым, наверняка обсуждают",
+      "tonality": "negative",
+      "distortions": [
+        "Чтение мыслей",
+        "Навешивание ярлыков"
+      ],
+      "triggers": []
+    },
+    {
+      "text": "Никогда не справлюсь, это конец",
+      "tonality": "negative",
+      "distortions": [
+        "Сверхобобщение",
+        "Катастрофизация"
+      ],
+      "triggers": []
+    },
+    {
+      "text": "Утром было тяжело и тревожно, но к вечеру стало легче",
+      "tonality": "neutral",
+      "distortions": [],
+      "triggers": []
+    },
+    {
+      "text": "Мне не страшно и совсем не тревожно, всё хорошо",
+      "tonality": "positive",
+      "distortions": [],
+      "triggers": []
+    },
+    {
+      "text": "Не могу отказать людям, боюсь обидеть",
+      "tonality": "negative",
+      "distortions": [],
+      "triggers": [
+        "Уверенность в себе"
+      ]
+    },
+    {
+      "text": "Боюсь ошибиться на защите, чтобы не осудили",
+      "tonality": "negative",
+      "distortions": [
+        "Чтение мыслей"
+      ],
+      "triggers": [
+        "Работа / учёба",
+        "Уверенность в себе"
+      ]
+    },
+    {
+      "text": "Дедлайн завтра, а я ещё ничего не сделал, паника",
+      "tonality": "negative",
+      "distortions": [],
+      "triggers": [
+        "Работа / учёба"
+      ]
+    },
+    {
+      "text": "Сравниваю себя с другими, кажусь себе хуже",
+      "tonality": "negative",
+      "distortions": [],
+      "triggers": [
+        "Уверенность в себе"
+      ]
+    },
+    {
+      "text": "Соседи шумели всю ночь, не выспался, злюсь",
+      "tonality": "negative",
+      "distortions": [],
+      "triggers": [
+        "Сон"
+      ]
+    },
+    {
+      "text": "Опять отложил всё на последний день, злюсь на себя",
+      "tonality": "negative",
+      "distortions": [],
+      "triggers": []
+    },
+    {
+      "text": "Получил отказ, чувствую себя никчёмным",
+      "tonality": "negative",
+      "distortions": [
+        "Навешивание ярлыков"
+      ],
+      "triggers": []
+    },
+    {
+      "text": "Всё время думаю о работе даже дома, не могу расслабиться",
+      "tonality": "negative",
+      "distortions": [
+        "Сверхобобщение"
+      ],
+      "triggers": [
+        "Работа / учёба"
+      ]
+    }
+  ]
+}

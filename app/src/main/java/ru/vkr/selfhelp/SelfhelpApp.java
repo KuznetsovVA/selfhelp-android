@@ -41,12 +41,13 @@ public class SelfhelpApp extends Application {
     private void saveCrash(Throwable t) {
         StringWriter sw = new StringWriter();
         PrintWriter pw = new PrintWriter(sw);
-        pw.println("Дата: " + new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault())
-                .format(new Date()));
-        pw.println("Устройство: " + android.os.Build.MANUFACTURER + " "
-                + android.os.Build.MODEL);
-        pw.println("Android: " + android.os.Build.VERSION.RELEASE
-                + " (API " + android.os.Build.VERSION.SDK_INT + ")");
+        String date = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault())
+                .format(new Date());
+        pw.println(getString(R.string.crash_date, date));
+        pw.println(getString(R.string.crash_device, android.os.Build.MANUFACTURER + " "
+                + android.os.Build.MODEL));
+        pw.println(getString(R.string.crash_android, android.os.Build.VERSION.RELEASE,
+                android.os.Build.VERSION.SDK_INT));
         pw.println();
         t.printStackTrace(pw);
         pw.flush();
